@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>GGburguer</title>
+        <link href="index.css" rel="stylesheet">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="header-inner">
+                <div class="logo-wrap">
+                    <img src="bbb8655f-4b93-498c-90a9-f10abf69e9cd.webp" alt="GG Burger by Fede" class="site-logo" />
+                </div>
+                <nav class="main-nav">
+                    <a href="#">Productos</a>
+                    <a href="#">En familia</a>
+                    <a href="#">Receta del Futuro</a>
+                </nav>
+                <div class="header-actions">
+                    <button id="topLoginBtn" class="btn enter-btn">Entrar</button>
+                </div>
+            </div>
+            <p class="tagline">Hamburguesas caseras — pedite una</p>
+        </header>
+
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-inner container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Cómo quieres hoy tu pedido</h2>
+                    <div class="hero-ctas">
+                        <button class="btn">Pedí y Retirá</button>
+                
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="container">
+            <section class="auth">
+                <div class="form-card">
+                    <h2>Registro / Login</h2>
+                    <form id="registerForm">
+                        <input type="text" id="regUsername" placeholder="Nombre de usuario" required />
+                        <select id="regRole">
+                            <option value="comprador">Comprador</option>
+                            <option value="vendedor">Vendedor (publica menús)</option>
+                        </select>
+                        <button type="submit">Registrar</button>
+                    </form>
+
+                    <form id="loginForm">
+                        <input type="text" id="loginUsername" placeholder="Nombre de usuario" required />
+                        <button type="submit">Entrar</button>
+                    </form>
+
+                        <!-- Formulario rápido que aparece cuando se pulsa 'Entrar' en el header -->
+                        <div id="quickRegister" class="form-card hidden">
+                            <h3>Cargar un usuario</h3>
+                            <form id="quickRegisterForm">
+                                <input type="text" id="quickUsername" placeholder="Nombre de usuario" required />
+                                <select id="quickRole">
+                                    <option value="comprador">Comprador</option>
+                                    <option value="vendedor">Vendedor</option>
+                                </select>
+                                <button type="submit">Cargar usuario</button>
+                            </form>
+                        </div>
+
+                    <div id="currentUserBox" class="hidden">
+                        <p>Conectado como: <strong id="currentUserName"></strong> (<span id="currentUserRole"></span>)</p>
+                        <button id="logoutBtn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="menus">
+                <h2>Menú de Hamburguesas</h2>
+                <div id="menuList" class="menu-list"></div>
+            </section>
+
+            <aside class="sidebar">
+                <div id="sellerPanel" class="card hidden">
+                    <h3>Panel Vendedor</h3>
+                    <form id="addMenuForm">
+                        <input type="text" id="menuName" placeholder="Nombre hamburguesa" required />
+                        <input type="text" id="menuImage" placeholder="URL imagen (opcional)" />
+                        <textarea id="menuDesc" placeholder="Descripción" rows="3"></textarea>
+                        <input type="number" id="menuPrice" placeholder="Precio" min="0" step="0.01" required />
+                        <button type="submit">Publicar hamburguesa</button>
+                    </form>
+
+                    <div id="salesList">
+                        <h4>Usuarios que compraron</h4>
+                        <ul id="buyersList"></ul>
+                    </div>
+                </div>
+
+                <div id="buyerPanel" class="card hidden">
+                    <h3>Tu historial de compras</h3>
+                    <ul id="purchaseHistory"></ul>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="site-footer">
+            <p>Proyecto demo — funciona localmente con `localStorage`.</p>
+        </footer>
+
+        <script src="index.js"></script>
+    </body>
+</html>
